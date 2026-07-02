@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c84f2"/><stop offset="1" stop-color="#4a51c4"/></linearGradient>
+    <radialGradient id="glow" cx="50%" cy="36%" r="60%"><stop offset="0" stop-color="#fff" stop-opacity=".16"/><stop offset="66%" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="fillA" x1="0" y1="0" x2="0.25" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity=".07"/></linearGradient>
+    <linearGradient id="edgeA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".70"/><stop offset="1" stop-color="#fff" stop-opacity=".28"/></linearGradient>
+    <clipPath id="bclip"><path d="M37 24H63A4 4 0 0 1 67 28V75A13 13 0 0 1 54 88H46A13 13 0 0 1 33 75V28A4 4 0 0 1 37 24Z"/></clipPath>
+    <filter id="softF" x="-50%" y="-50%" width="200%" height="200%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#141630" flood-opacity=".20"/></filter>
+    <filter id="blur" x="-70%" y="-70%" width="240%" height="240%"><feGaussianBlur stdDeviation="2.3"/></filter>
+    <clipPath id="clip"><rect width="100" height="100" rx="22"/></clipPath>
+  </defs>
+  <g clip-path="url(#clip)">
+    <rect width="100" height="100" fill="url(#bg)"/>
+    <rect width="100" height="100" fill="url(#glow)"/>
+    <g transform="translate(50 52) scale(.85) translate(-50 -52)" filter="url(#softF)">
+      <path d="M37 24H63A4 4 0 0 1 67 28V75A13 13 0 0 1 54 88H46A13 13 0 0 1 33 75V28A4 4 0 0 1 37 24Z" fill="url(#fillA)" stroke="url(#edgeA)" stroke-width="1.8"/>
+      <g clip-path="url(#bclip)">
+        <path d="M39 30Q50 27.5 61 30" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.5" stroke-linecap="round" filter="url(#blur)"/>
+        <rect x="38.5" y="33" width="5" height="24" rx="2.5" fill="#fff" opacity=".26" filter="url(#blur)"/>
+      </g>
+      <rect x="35" y="14.5" width="30" height="7.5" rx="3" fill="#fff" fill-opacity=".6"/>
+      <path d="M45 14.5V9.5a5 5 0 0 1 10 0v5Z" fill="#fff" fill-opacity=".6"/>
+      <g stroke="#fff" stroke-opacity=".38" stroke-width="1.8" stroke-linecap="round">
+        <line x1="58.5" y1="41" x2="63" y2="41"/><line x1="58.5" y1="49" x2="63" y2="49"/><line x1="58.5" y1="57" x2="63" y2="57"/>
+      </g>
+    </g>
+  </g>
+</svg>

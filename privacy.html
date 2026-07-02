@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy Policy — Dovely</title>
+<meta name="description" content="Dovely's privacy policy — local-first, no data collection, no tracking.">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #0c0f16; color: #eef1f7; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.6; }
+  main { max-width: 680px; margin: 0 auto; padding: 48px 24px 80px; }
+  h1 { font-size: 28px; font-weight: 800; letter-spacing: -.5px; margin: 0 0 4px; }
+  .meta { color: #737d92; font-size: 14px; margin-bottom: 32px; }
+  h2 { font-size: 18px; font-weight: 700; margin: 32px 0 10px; }
+  p { color: #b0b9c9; margin: 0 0 14px; }
+  strong { color: #eef1f7; }
+  a { color: #a7adff; }
+  .back { display: inline-block; margin-bottom: 24px; color: #a7adff; text-decoration: none; font-weight: 600; font-size: 14px; }
+  .cf-field { margin-bottom: 14px; }
+  .cf-field label { display: block; font-size: 13px; font-weight: 600; color: #b0b9c9; margin-bottom: 6px; }
+  .cf-field input, .cf-field textarea { width: 100%; font: inherit; font-size: 15px; background: #151a24; color: #eef1f7; border: 1px solid #212836; border-radius: 10px; padding: 10px 12px; }
+  .cf-field textarea { resize: vertical; min-height: 90px; }
+  .cf-field input:focus, .cf-field textarea:focus { outline: none; border-color: #8b92ff; }
+  .cf-hp { position: absolute; left: -9999px; }
+  .cf-btn { background: #6d75f4; color: #fff; border: none; border-radius: 10px; padding: 11px 22px; font-weight: 700; font-size: 15px; cursor: pointer; font-family: inherit; }
+  .cf-btn:disabled { opacity: .6; cursor: not-allowed; }
+  .cf-status { margin-top: 12px; font-size: 14px; min-height: 20px; }
+</style>
+</head>
+<body>
+<main>
+  <a class="back" href="./">← Dovely</a>
+  <h1>Privacy Policy</h1>
+  <div class="meta">Last updated: July 2, 2026</div>
+
+  <p>Dovely is built privacy-first. <strong>We do not collect, transmit, sell, or share your data.</strong></p>
+
+  <h2>What we collect</h2>
+  <p><strong>Nothing leaves your device.</strong> All information you enter — your baby's name, date of birth, due date, feeds, sleep, diapers, growth, photos, notes, pregnancy logs — is stored only on your device using your device's local storage (localStorage and IndexedDB). Dovely has no user accounts and no servers that receive your data.</p>
+
+  <h2>Photos</h2>
+  <p>Photos you add stay on your device, in the app's local storage. They are never uploaded.</p>
+
+  <h2>Notifications</h2>
+  <p>If you allow notifications, reminders (e.g. next feed, nap window, weekly report) are scheduled locally on your device. No notification content is sent to us or any third party.</p>
+
+  <h2>Analytics &amp; tracking</h2>
+  <p>Dovely contains no advertising SDKs, no analytics SDKs, and no third-party trackers. We do not use cookies to track you.</p>
+
+  <h2>Network</h2>
+  <p>The app functions fully offline and makes no network requests during normal use — on the web, in the browser, or in the native iOS/Android apps. Every asset (including fonts) is bundled with the app; nothing is fetched from us or any third party at runtime. The one exception is the contact form below: if you choose to submit it, your message is sent via Web3Forms, a third-party form-relay service, so it reaches us without your email ever appearing in the app itself.</p>
+
+  <h2>In-app purchases</h2>
+  <p>Dovely Pro purchases are processed entirely by Apple (StoreKit) or Google (Play Billing). We never see your payment details, and purchase validation happens on-device — no receipt or transaction data is sent to us.</p>
+
+  <h2>Children's privacy</h2>
+  <p>Dovely is used by parents/caregivers to record information about their child. Because no data ever leaves the device and no account exists, we do not knowingly collect personal information from anyone, including children.</p>
+
+  <h2>Your control</h2>
+  <p>You can export all your data at any time (Settings → Back up everything) and erase everything instantly (Settings → Reset app). Deleting the app removes all data from your device.</p>
+
+  <h2>Future optional features</h2>
+  <p>If we ever add optional cloud backup, sync, or crash reporting, they will be opt-in, clearly disclosed, and this policy will be updated before they ship.</p>
+
+  <h2>Contact</h2>
+  <p>Questions about this policy? Send us a message and we'll get back to you.</p>
+  <form id="cf-form">
+    <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off">
+    <input type="hidden" name="access_key" value="28e4e76a-ebf4-4e20-b74b-f069e07d96b4">
+    <input type="hidden" name="subject" value="Dovely — Privacy Policy contact">
+    <input type="hidden" name="from_name" value="Dovely Privacy Policy page">
+    <div class="cf-field">
+      <label for="cf-email">Your email</label>
+      <input id="cf-email" type="email" name="email" required autocomplete="email">
+    </div>
+    <div class="cf-field">
+      <label for="cf-message">Message</label>
+      <textarea id="cf-message" name="message" required></textarea>
+    </div>
+    <button class="cf-btn" type="submit">Send message</button>
+    <div class="cf-status" id="cf-status" role="status" aria-live="polite"></div>
+  </form>
+</main>
+<script>
+  document.getElementById('cf-form').addEventListener('submit', async function (ev) {
+    ev.preventDefault();
+    const form = ev.target, status = document.getElementById('cf-status'), btn = form.querySelector('button');
+    const data = Object.fromEntries(new FormData(form));
+    if (data.botcheck) return;
+    btn.disabled = true; btn.textContent = 'Sending…'; status.textContent = ''; status.style.color = '';
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data)
+      });
+      const json = await res.json();
+      if (json.success) { status.textContent = "Thanks — we'll get back to you soon."; status.style.color = '#6fcf97'; form.reset(); }
+      else { status.textContent = 'Something went wrong. Please try again shortly.'; status.style.color = '#ec8171'; }
+    } catch (e) { status.textContent = 'Something went wrong. Please try again shortly.'; status.style.color = '#ec8171'; }
+    finally { btn.disabled = false; btn.textContent = 'Send message'; }
+  });
+</script>
+</body>
+</html>
